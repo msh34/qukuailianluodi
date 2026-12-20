@@ -13,29 +13,32 @@ class Messages {
   static sendLatestBlock(block) {
     return {
       type: messageType.RECEIVE_LATEST_BLOCK,
-      block: block,
+      data: block,
     };
   }
 
   // 请求对方返回整条区块链
-  static getLatestBlockchain() {
+  static getBlockchain() {
     return {
       type: messageType.REQUEST_LATEST_BLOCKCHAIN,
     };
   }
 
   // 响应对方，返回整条区块链
-  static sendLatestBlockchain(blockchain) {
+  static sendBlockchain(blockchain) {
     return {
       type: messageType.RECEIVE_LATEST_BLOCKCHAIN,
-      blockchain: blockchain,
+      data: blockchain,
     };
   }
 
-  // 节点握手消息
-  static handshake() {
+  // 节点握手消息，告知对方本节点的监听端口
+  static sendHandshake(port) {
     return {
       type: messageType.HANDSHAKE,
+      data: {
+        port: port,
+      },
     };
   }
 }
